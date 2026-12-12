@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restricted Access</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 0%,#17352f 0,#091510 42%,#050908 100%);font-family:Consolas,Monaco,monospace;color:#d8f5e5}
+.panel{width:min(620px,100%);border:1px solid #28634a;border-radius:16px;background:rgba(5,15,11,.94);box-shadow:0 20px 80px #0009;overflow:hidden}
+.top{padding:15px 20px;border-bottom:1px solid #214b39;display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#7ec99f;letter-spacing:1.4px}
+main{padding:28px}
+.tag{color:#ffbf69;font-size:11px;letter-spacing:2px}
+h1{font-size:clamp(25px,6vw,36px);margin:12px 0;color:#f1fff6}
+p{line-height:1.7;color:#a9c7b5}
+pre{white-space:pre-wrap;background:#08120d;border:1px solid #1b3d2c;border-radius:10px;padding:16px;color:#8fe0ad;line-height:1.7;font-size:13px}
+label{display:block;margin:22px 0 8px;color:#9ac9aa;font-size:12px}
+input{width:100%;padding:14px;border-radius:8px;border:1px solid #326d4d;background:#07100b;color:#eafff0;font:16px Consolas,monospace;outline:none}
+input:focus{border-color:#69d994;box-shadow:0 0 0 3px #69d99422}
+button{margin-top:12px;padding:13px 18px;border:0;border-radius:8px;background:#65d891;color:#06140b;font-weight:800;font-family:inherit;cursor:pointer}
+#error{min-height:22px;color:#ff9d9d;font-size:12px;margin-top:10px}
+#reveal{display:none;margin-top:22px;padding:22px;border:1px solid #4c9d6b;background:#10271a;border-radius:12px;text-align:center}
+#reveal h2{color:#8ff0ae;font-size:25px;margin:5px 0 12px}
+.small{font-size:11px;color:#709b80;text-align:center;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="panel">
+  <div class="top"><span>◉ SECURE CHANNEL</span><span>CASE #DZ-001</span></div>
+  <main>
+    <div class="tag">⚠ UNUSUAL ACTIVITY DETECTED</div>
+    <h1>Access restricted.</h1>
+    <p>Our system detected repeated connection attempts to one specific person. Before opening the report, solve this tiny incident.</p>
+    <pre>&gt; scan --target heart
+[+] Firewall: ACTIVE
+[+] Antivirus: UPDATED
+[!] Emotional activity: UNAUTHORIZED
+[!] Cause: UNKNOWN (apparently)</pre>
+    <p><strong>Riddle:</strong><br>
+    I have no IP address, no username and no password.<br>
+    Still, I keep trying to connect to you.<br>
+    <span style="color:#8fe0ad">What am I?</span></p>
+    <label for="answer">ENTER THE KEY</label>
+    <input id="answer" autocomplete="off" placeholder="Your answer..." />
+    <button onclick="unlock()">AUTHENTICATE</button>
+    <div id="error" aria-live="polite"></div>
+    <section id="reveal">
+      <div class="tag">✓ ACCESS GRANTED</div>
+      <h2>Case solved.</h2>
+      <p style="color:#e4ffed;font-size:20px;font-weight:bold">The answer is… my heart. ❤️</p>
+      <p>Security report conclusion:<br><strong>Twahchtek bzf.</strong></p>
+      <p style="font-size:13px">No need to patch this vulnerability. I’m not planning to fix it. 😌</p>
+    </section>
+    <div class="small">END OF TRANSMISSION · CONNECTION LEFT OPEN</div>
+  </main>
+</div>
+<script>
+function unlock(){
+  const v=document.getElementById('answer').value.trim().toLowerCase();
+  const e=document.getElementById('error');
+  if(['heart','my heart','qalbi','9albi'].includes(v)){
+    document.getElementById('reveal').style.display='block';
+    e.textContent='';
+  } else {
+    e.textContent='ACCESS DENIED. Hint: it beats… and apparently has terrible cybersecurity.';
+  }
+}
+document.getElementById('answer').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+</script>
+</body>
+</html>
